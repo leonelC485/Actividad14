@@ -71,4 +71,50 @@ public class ArtistaJpaController {
 			em.close();
 		}
 	}
+	
+	// EDITAR: modifica un artista que ya existe en la base de datos.
+	public void editar(Artista art) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+
+			// Iniciamos la transacción.
+			em.getTransaction().begin();
+
+			// merge actualiza el artista en la base de datos.
+			em.merge(art);
+
+			// Confirmamos los cambios.
+			em.getTransaction().commit();
+		} finally {
+			// Cerramos la conexión.
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
+
+	// ELIMINAR: borra un artista por su id.
+	public void eliminar(int id) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+
+			// Buscamos el artista que queremos eliminar.
+			Artista art = em.find(Artista.class, id);
+
+			// Si existe, lo eliminamos.
+			if (art != null) {
+				em.getTransaction().begin();
+				em.remove(art);
+				em.getTransaction().commit();
+			}
+		} finally {
+			// Cerramos la conexión.
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
+	
 }

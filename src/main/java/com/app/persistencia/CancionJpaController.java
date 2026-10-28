@@ -62,15 +62,61 @@ public class CancionJpaController {
 		}
 
 	}
-	
+
 	public List<Cancion> BuscarTodos() {
 		EntityManager em = getEntityManager();
 		try {
 			return em.createQuery("SELECT a FROM Cancion a", Cancion.class).getResultList();
 		} finally {
-			
+			em.close();
 		}
-		
-		
 	}
+
+// EDITAR: modifica una canción que ya existe.
+	public void editar(Cancion canc) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+
+			// Iniciamos la transacción.
+			em.getTransaction().begin();
+
+			// Actualizamos la canción.
+			em.merge(canc);
+
+			// Confirmamos los cambios.
+			em.getTransaction().commit();
+
+		} finally {
+			// Cerramos la conexión.
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
+
+// ELIMINAR: borra una canción por su id.
+	public void eliminar(int id) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+
+			// Buscamos la canción que queremos eliminar.
+			Cancion canc = em.find(Cancion.class, id);
+
+			// Si existe, la eliminamos.
+			if (canc != null) {
+				em.getTransaction().begin();
+				em.remove(canc);
+				em.getTransaction().commit();
+			}
+
+		} finally {
+			// Cerramos la conexión.
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
+
 }

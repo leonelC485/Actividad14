@@ -42,5 +42,26 @@ public class ControladoraPersistencia {
 	public List<Cancion> BuscarTodasLasCanciones() {
 	return cancionJpa.BuscarTodos();
 	}
+
+	// EDITAR UN ARTISTA
+	public void editarArtista(Artista artista) {
+		artistaJpa.editar(artista);
+	}
+
+	// ELIMINAR UN ARTISTA
+	public void eliminarArtista(int id) {
+		artistaJpa.eliminar(id);
+	}
+
+	// EDITAR UNA CANCIÓN
+	public void editarCancion(Cancion cancion) {
+		cancionJpa.editar(cancion);
+	}
+
+	// ELIMINAR UNA CANCIÓN
+	public void eliminarCancion(int id) {
+		cancionJpa.eliminar(id);
+	}
+
 	
 }

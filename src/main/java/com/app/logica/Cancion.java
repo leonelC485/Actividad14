@@ -46,7 +46,7 @@ public class Cancion implements Serializable {
 		return duracion;
 	}
 
-	public void setDuracion(int duracion) {
+	public void setDuracion(float duracion) {
 		this.duracion = duracion;
 	}
 
